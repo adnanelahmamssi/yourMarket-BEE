@@ -1,5 +1,6 @@
 package ma.fsdm.yourmarketbe.controller;
 
+import ma.fsdm.yourmarketbe.dto.ProductDto;
 import ma.fsdm.yourmarketbe.entity.Product;
 import ma.fsdm.yourmarketbe.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,7 +17,7 @@ public class ProductController {
     ProductService productService;
 
     @GetMapping("/findAll")
-    public List<Product> getAllProducts(){
+    public List<ProductDto> getAllProducts(){
         return productService.getAllProducts();
     }
 

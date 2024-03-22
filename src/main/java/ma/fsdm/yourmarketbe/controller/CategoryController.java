@@ -1,9 +1,7 @@
 package ma.fsdm.yourmarketbe.controller;
 
-import ma.fsdm.yourmarketbe.entity.Category;
-import ma.fsdm.yourmarketbe.entity.Product;
+import ma.fsdm.yourmarketbe.dto.CategoryDto;
 import ma.fsdm.yourmarketbe.service.CategoryService;
-import ma.fsdm.yourmarketbe.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,7 +18,7 @@ public class CategoryController {
     CategoryService categoryService;
 
     @GetMapping("/findAll")
-    public List<Category> getAllCategories(){
+    public List<CategoryDto> getAllCategories(){
         return categoryService.getAllCategories();
     }
 }

@@ -1,11 +1,12 @@
 package ma.fsdm.yourmarketbe.entity;
 
 import javax.persistence.*;
+import java.io.Serializable;
 import java.util.Objects;
 
 @Entity
 @Table(name = "YMT_PRODUCT")
-public class Product {
+public class Product  implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "PRODUCT_SEQ")
@@ -22,12 +23,13 @@ public class Product {
     private String price;
     @Column(name = "QUANTITY")
     private String quantity;
-    @Column(name = "CATEGORY")
-    private String category;
     @Column(name = "IMAGE")
     private String image;
     @Column(name = "RATING")
     private int rating;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "CATEGORY_ID")
+    private Category category;
 
     public Product() {
     }
@@ -45,15 +47,15 @@ public class Product {
         return Objects.hash(id);
     }
 
-    public Product(String code, String name, String description, String price, String quantity, String category, String image, int rating) {
+    public Product(String code, String name, String description, String price, String quantity, String image, int rating, Category category) {
         this.code = code;
         this.name = name;
         this.description = description;
         this.price = price;
         this.quantity = quantity;
-        this.category = category;
         this.image = image;
         this.rating = rating;
+        this.category = category;
     }
 
     public int getId() {
@@ -104,11 +106,11 @@ public class Product {
         this.quantity = quantity;
     }
 
-    public String getCategory() {
+    public Category getCategory() {
         return category;
     }
 
-    public void setCategory(String category) {
+    public void setCategory(Category category) {
         this.category = category;
     }
 
