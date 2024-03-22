@@ -1,19 +1,32 @@
 package ma.fsdm.yourmarketbe.entity;
 
+import javax.persistence.*;
 import java.util.Objects;
 
+@Entity
+@Table(name = "YMT_PRODUCT")
 public class Product {
 
-    private static int ID_COUNTER = 0 ;
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "PRODUCT_SEQ")
+    @SequenceGenerator(name = "PRODUCT_SEQ", sequenceName = "PRODUCT_SEQ", allocationSize = 1)
+    @Column(name = "ID")
     private int id;
+    @Column(name = "CODE")
     private String code;
+    @Column(name = "NAME")
     private String name;
-    private String sku;
+    @Column(name = "DESCRIPTION")
     private String description;
+    @Column(name = "PRICE")
     private String price;
+    @Column(name = "QUANTITY")
     private String quantity;
+    @Column(name = "CATEGORY")
     private String category;
+    @Column(name = "IMAGE")
     private String image;
+    @Column(name = "RATING")
     private int rating;
 
     public Product() {
@@ -33,7 +46,6 @@ public class Product {
     }
 
     public Product(String code, String name, String description, String price, String quantity, String category, String image, int rating) {
-        this.id = ++ID_COUNTER;
         this.code = code;
         this.name = name;
         this.description = description;
@@ -114,13 +126,5 @@ public class Product {
 
     public void setRating(int rating) {
         this.rating = rating;
-    }
-
-    public String getSku() {
-        return sku;
-    }
-
-    public void setSku(String sku) {
-        this.sku = sku;
     }
 }
