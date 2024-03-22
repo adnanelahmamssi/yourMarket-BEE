@@ -8,6 +8,7 @@ public class Product {
     private int id;
     private String code;
     private String name;
+    private String sku;
     private String description;
     private String price;
     private String quantity;
@@ -113,5 +114,13 @@ public class Product {
 
     public void setRating(int rating) {
         this.rating = rating;
+    }
+
+    public String getSku() {
+        return sku;
+    }
+
+    public void setSku(String sku) {
+        this.sku = sku;
     }
 }
