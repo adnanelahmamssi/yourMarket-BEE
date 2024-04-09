@@ -15,6 +15,8 @@ public class ProductDto {
 
     private String category;
 
+    private int categoryId;
+
     public ProductDto() {
     }
 
@@ -90,6 +92,14 @@ public class ProductDto {
         this.category = category;
     }
 
+    public int getCategoryId() {
+        return categoryId;
+    }
+
+    public void setCategoryId(int categoryId) {
+        this.categoryId = categoryId;
+    }
+
     public static ProductDto productToProductDto(Product product){
         ProductDto productDto = new ProductDto();
         productDto.setId(product.getId());
@@ -102,5 +112,16 @@ public class ProductDto {
         productDto.setRating(product.getRating());
         productDto.setCategory(product.getCategory().getName());
         return productDto;
+    }
+    public static Product  productDtoToProduct(ProductDto productDto){
+        Product product = new Product();
+        product.setCode(productDto.getCode());
+        product.setDescription(productDto.getDescription());
+        product.setImage(productDto.getImage());
+        product.setName(productDto.getName());
+        product.setPrice(productDto.getPrice());
+        product.setQuantity(productDto.getQuantity());
+        product.setRating(productDto.getRating());
+        return product;
     }
 }
