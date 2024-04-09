@@ -1,10 +1,13 @@
 package ma.fsdm.yourmarketbe.service;
 
 import ma.fsdm.yourmarketbe.dto.ProductDto;
+import ma.fsdm.yourmarketbe.entity.Category;
 import ma.fsdm.yourmarketbe.entity.Product;
+import ma.fsdm.yourmarketbe.repository.CategoryRepository;
 import ma.fsdm.yourmarketbe.repository.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -14,7 +17,15 @@ public class ProductService {
     @Autowired
     private ProductRepository productRepository;
 
-    public void addProduct(Product product){
+
+    @Autowired
+    private CategoryRepository categoryRepository;
+
+    @Transactional
+    public void addProduct(ProductDto productDto){
+        Product product = ProductDto.productDtoToProduct(productDto);
+        Category category = categoryRepository.findById(productDto.getCategoryId()).get();
+        product.setCategory(category);
         productRepository.save(product);
     }
 //    public void removeProduct(Product product){
