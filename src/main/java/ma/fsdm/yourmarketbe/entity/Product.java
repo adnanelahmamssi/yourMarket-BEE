@@ -3,6 +3,7 @@ package ma.fsdm.yourmarketbe.entity;
 import javax.persistence.*;
 import java.io.Serializable;
 import java.util.Objects;
+import java.util.Set;
 
 @Entity
 @Table(name = "YMT_PRODUCT")
@@ -30,6 +31,8 @@ public class Product  implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "CATEGORY_ID")
     private Category category;
+    @ManyToMany(cascade = CascadeType.ALL, mappedBy = "products")
+    private Set<Cart> carts;
 
     public Product() {
     }
@@ -128,5 +131,14 @@ public class Product  implements Serializable {
 
     public void setRating(int rating) {
         this.rating = rating;
+    }
+
+
+    public Set<Cart> getCarts() {
+        return carts;
+    }
+
+    public void setCarts(Set<Cart> carts) {
+        this.carts = carts;
     }
 }
