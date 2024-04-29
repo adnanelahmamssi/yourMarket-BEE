@@ -6,6 +6,8 @@ import ma.fsdm.yourmarketbe.entity.Product;
 import ma.fsdm.yourmarketbe.repository.CategoryRepository;
 import ma.fsdm.yourmarketbe.repository.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.annotation.Secured;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -28,9 +30,10 @@ public class ProductService {
         product.setCategory(category);
         productRepository.save(product);
     }
-//    public void removeProduct(Product product){
-//        productRepository.removeProduct(product);
-//    }
+
+    public void deleteProduct(Integer id){
+        productRepository.deleteById(id);
+    }
 
     public List<ProductDto> getAllProducts(){
         return productRepository.findAll().stream().map(ProductDto::productToProductDto).toList();
