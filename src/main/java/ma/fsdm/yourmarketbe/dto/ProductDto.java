@@ -111,6 +111,7 @@ public class ProductDto {
         productDto.setQuantity(product.getQuantity());
         productDto.setRating(product.getRating());
         productDto.setCategory(product.getCategory().getName());
+        productDto.setCategoryId(product.getCategory().getId());
         return productDto;
     }
     public static Product  productDtoToProduct(ProductDto productDto){
@@ -122,6 +123,9 @@ public class ProductDto {
         product.setPrice(productDto.getPrice());
         product.setQuantity(productDto.getQuantity());
         product.setRating(productDto.getRating());
+        if(productDto.getId()!=0){
+            product.setId(productDto.getId());
+        }
         return product;
     }
 }
