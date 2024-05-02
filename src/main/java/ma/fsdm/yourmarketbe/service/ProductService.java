@@ -31,10 +31,11 @@ public class ProductService {
         productRepository.save(product);
     }
 
-    public void deleteProduct(Integer id){
+    public void deleteProduct(Long id){
         productRepository.deleteById(id);
     }
 
+    @Transactional
     public List<ProductDto> getAllProducts(){
         return productRepository.findAll().stream().map(ProductDto::productToProductDto).toList();
     }

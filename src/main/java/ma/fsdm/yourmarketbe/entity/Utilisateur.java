@@ -1,21 +1,15 @@
 package ma.fsdm.yourmarketbe.entity;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.OneToOne;
-import javax.persistence.Table;
+import javax.persistence.*;
 
 @Entity
 @Table(name = "YMT_USERS")
 public class Utilisateur {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "UTILISATEUR_SEQ")
+    @SequenceGenerator(name = "UTILISATEUR_SEQ", sequenceName = "UTILISATEUR_SEQ", allocationSize = 1)
     @Column(name = "ID")
-    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
     @Column(name = "USER_NAME")
@@ -28,6 +22,8 @@ public class Utilisateur {
     private String profile;
     @OneToOne(mappedBy = "utilisateur", fetch = FetchType.LAZY)
     private Cart cart;
+    @OneToOne(mappedBy = "utilisateur", fetch = FetchType.LAZY)
+    private ShippingAddress shippingAddress;
 
     public Long getId() {
         return id;
@@ -67,5 +63,13 @@ public class Utilisateur {
 
     public void setProfile(String profile) {
         this.profile = profile;
+    }
+
+    public ShippingAddress getShippingAddress() {
+        return shippingAddress;
+    }
+
+    public void setShippingAddress(ShippingAddress shippingAddress) {
+        this.shippingAddress = shippingAddress;
     }
 }
