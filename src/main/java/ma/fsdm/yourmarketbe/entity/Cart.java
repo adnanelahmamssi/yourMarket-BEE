@@ -1,36 +1,33 @@
 package ma.fsdm.yourmarketbe.entity;
 
+import ma.fsdm.yourmarketbe.dto.CartResponseDto;
+import ma.fsdm.yourmarketbe.dto.ProductDto;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
-import javax.persistence.CascadeType;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.JoinTable;
-import javax.persistence.ManyToMany;
-import javax.persistence.OneToOne;
-import javax.persistence.Table;
+import javax.persistence.*;
 
 @Entity
 @Table(name = "YMT_CART")
 public class Cart {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "CART_SEQ")
+    @SequenceGenerator(name = "CART_SEQ", sequenceName = "CART_SEQ", allocationSize = 1)
     @Column(name = "ID")
-    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
     @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @JoinColumn(name = "USER_ID")
     private Utilisateur utilisateur;
 
-    @ManyToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    @JoinTable(name = "CART_PRODUCT", joinColumns = @JoinColumn(name = "CART_ID") , inverseJoinColumns = @JoinColumn(name = "PRODUCT_ID") )
-    private Set<Product> products;
+    @OneToMany(mappedBy = "cart",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true)
+    private List<CartProduct> products = new ArrayList<>();
 
     public Long getId() {
         return id;
@@ -48,12 +45,11 @@ public class Cart {
         this.utilisateur = utilisateur;
     }
 
-    public Set<Product> getProducts() {
+    public List<CartProduct> getProducts() {
         return products;
     }
 
-    public void setProducts(Set<Product> products) {
+    public void setProducts(List<CartProduct> products) {
         this.products = products;
     }
-
 }

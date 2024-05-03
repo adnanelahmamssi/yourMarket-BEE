@@ -1,9 +1,12 @@
 package ma.fsdm.yourmarketbe.entity;
 
+import org.hibernate.annotations.Type;
+
 import javax.persistence.*;
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
-import java.util.Set;
 
 @Entity
 @Table(name = "YMT_PRODUCT")
@@ -13,7 +16,7 @@ public class Product  implements Serializable {
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "PRODUCT_SEQ")
     @SequenceGenerator(name = "PRODUCT_SEQ", sequenceName = "PRODUCT_SEQ", allocationSize = 1)
     @Column(name = "ID")
-    private int id;
+    private Long id;
     @Column(name = "CODE")
     private String code;
     @Column(name = "NAME")
@@ -24,16 +27,21 @@ public class Product  implements Serializable {
     private String price;
     @Column(name = "QUANTITY")
     private String quantity;
-    @Column(name = "IMAGE")
-    private String image;
     @Column(name = "RATING")
     private int rating;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "CATEGORY_ID")
     private Category category;
-    @ManyToMany(cascade = CascadeType.ALL, mappedBy = "products")
-    private Set<Cart> carts;
+    @OneToMany(mappedBy = "product",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true)
+    private List<CartProduct> carts = new ArrayList<>();
 
+    @Lob
+    @Column(name = "IMAGE")
+    @Basic(fetch = FetchType.LAZY)
+    @Type(type = "org.hibernate.type.ImageType")
+    private byte[] image;
     public Product() {
     }
 
@@ -50,22 +58,12 @@ public class Product  implements Serializable {
         return Objects.hash(id);
     }
 
-    public Product(String code, String name, String description, String price, String quantity, String image, int rating, Category category) {
-        this.code = code;
-        this.name = name;
-        this.description = description;
-        this.price = price;
-        this.quantity = quantity;
-        this.image = image;
-        this.rating = rating;
-        this.category = category;
-    }
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -117,13 +115,6 @@ public class Product  implements Serializable {
         this.category = category;
     }
 
-    public String getImage() {
-        return image;
-    }
-
-    public void setImage(String image) {
-        this.image = image;
-    }
 
     public int getRating() {
         return rating;
@@ -133,12 +124,32 @@ public class Product  implements Serializable {
         this.rating = rating;
     }
 
-
-    public Set<Cart> getCarts() {
+    public List<CartProduct> getCarts() {
         return carts;
     }
 
-    public void setCarts(Set<Cart> carts) {
+    public void setCarts(List<CartProduct> carts) {
         this.carts = carts;
+    }
+
+    public byte[] getImage() {
+        return image;
+    }
+
+    public void setImage(byte[] logo) {
+        this.image = logo;
+    }
+
+    public Product(Long id, String code, String name, String description, String price, String quantity, int rating, Category category, List<CartProduct> carts, byte[] image) {
+        this.id = id;
+        this.code = code;
+        this.name = name;
+        this.description = description;
+        this.price = price;
+        this.quantity = quantity;
+        this.rating = rating;
+        this.category = category;
+        this.carts = carts;
+        this.image = image;
     }
 }

@@ -30,7 +30,7 @@ public class ProductController {
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
-    public void deleteProduct(@PathVariable("id") Integer id){
+    public void deleteProduct(@PathVariable("id") Long id){
         productService.deleteProduct(id);
     }
 }

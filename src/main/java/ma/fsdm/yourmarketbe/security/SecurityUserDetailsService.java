@@ -34,7 +34,7 @@ public class SecurityUserDetailsService implements UserDetailsService {
 
         final UtilisateurDto userDto = new UtilisateurDto(user.getUserName(),
                 user.getPassword(),true,true,true,true,
-                Collections.singletonList(authority),user.getProfile());
+                Collections.singletonList(authority),user.getProfile(),user.getId());
         return userDto;
     }
 

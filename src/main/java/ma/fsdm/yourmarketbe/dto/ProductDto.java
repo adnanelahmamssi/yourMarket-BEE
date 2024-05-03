@@ -2,29 +2,32 @@ package ma.fsdm.yourmarketbe.dto;
 
 import ma.fsdm.yourmarketbe.entity.Product;
 
+import java.util.Base64;
+
 public class ProductDto {
 
-    private int id;
+    private long id;
     private String code;
     private String name;
     private String description;
     private String price;
     private String quantity;
-    private String image;
     private int rating;
 
     private String category;
 
     private int categoryId;
 
+    private String image;
+
     public ProductDto() {
     }
 
-    public int getId() {
+    public long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(long id) {
         this.id = id;
     }
 
@@ -100,32 +103,47 @@ public class ProductDto {
         this.categoryId = categoryId;
     }
 
+
+    private static String fromByteToBase64(byte[] bytes) {
+        if (bytes == null) {
+            return null;
+        }
+        return String.format("data:image/jpg;base64,%s", Base64.getEncoder().encodeToString(bytes));
+    }
+    private static byte[] fromBase64String(String base64String) {
+        if (base64String == null) {
+            return null;
+        }
+        return Base64.getDecoder().decode(base64String);
+    }
     public static ProductDto productToProductDto(Product product){
         ProductDto productDto = new ProductDto();
         productDto.setId(product.getId());
         productDto.setCode(product.getCode());
         productDto.setDescription(product.getDescription());
-        productDto.setImage(product.getImage());
         productDto.setName(product.getName());
         productDto.setPrice(product.getPrice());
         productDto.setQuantity(product.getQuantity());
         productDto.setRating(product.getRating());
         productDto.setCategory(product.getCategory().getName());
         productDto.setCategoryId(product.getCategory().getId());
+        productDto.setImage(fromByteToBase64(product.getImage()));
         return productDto;
     }
+
     public static Product  productDtoToProduct(ProductDto productDto){
         Product product = new Product();
         product.setCode(productDto.getCode());
         product.setDescription(productDto.getDescription());
-        product.setImage(productDto.getImage());
         product.setName(productDto.getName());
         product.setPrice(productDto.getPrice());
         product.setQuantity(productDto.getQuantity());
         product.setRating(productDto.getRating());
+        product.setImage(fromBase64String(productDto.getImage()));
         if(productDto.getId()!=0){
             product.setId(productDto.getId());
         }
         return product;
     }
+
 }
