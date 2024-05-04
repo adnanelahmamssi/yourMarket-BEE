@@ -17,6 +17,10 @@ public class Category implements Serializable {
     @Column(name = "NAME")
     private String name;
 
+    public Category() {
+
+    }
+
     public int getId() {
         return id;
     }
@@ -32,9 +36,7 @@ public class Category implements Serializable {
         this.name = name;
     }
 
-    public Category() {
 
-    }
 
     public List<Product> getProductList() {
         return productList;
