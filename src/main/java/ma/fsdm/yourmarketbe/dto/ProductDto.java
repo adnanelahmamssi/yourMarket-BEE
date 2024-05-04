@@ -110,13 +110,15 @@ public class ProductDto {
         }
         return String.format("data:image/jpg;base64,%s", Base64.getEncoder().encodeToString(bytes));
     }
+
     private static byte[] fromBase64String(String base64String) {
         if (base64String == null) {
             return null;
         }
         return Base64.getDecoder().decode(base64String);
     }
-    public static ProductDto productToProductDto(Product product){
+
+    public static ProductDto productToProductDto(Product product) {
         ProductDto productDto = new ProductDto();
         productDto.setId(product.getId());
         productDto.setCode(product.getCode());
@@ -131,7 +133,7 @@ public class ProductDto {
         return productDto;
     }
 
-    public static Product  productDtoToProduct(ProductDto productDto){
+    public static Product productDtoToProduct(ProductDto productDto) {
         Product product = new Product();
         product.setCode(productDto.getCode());
         product.setDescription(productDto.getDescription());
@@ -139,8 +141,10 @@ public class ProductDto {
         product.setPrice(productDto.getPrice());
         product.setQuantity(productDto.getQuantity());
         product.setRating(productDto.getRating());
-        product.setImage(fromBase64String(productDto.getImage()));
-        if(productDto.getId()!=0){
+        if (productDto.getImage() != null) {
+            product.setImage(fromBase64String(productDto.getImage().replace("data:image/jpg;base64,", "")));
+        }
+        if (productDto.getId() != 0) {
             product.setId(productDto.getId());
         }
         return product;
