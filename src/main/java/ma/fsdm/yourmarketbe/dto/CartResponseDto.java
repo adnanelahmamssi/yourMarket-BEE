@@ -24,7 +24,7 @@ public class CartResponseDto {
     public static CartResponseDto cartToDto(Cart cart) {
         List<ProductDto> productDtos = new ArrayList<>();
         if (cart != null) {
-            productDtos = cart.getProducts().stream().map(cartProduct -> ProductDto.productToProductDto(cartProduct.getProduct())).toList();
+            productDtos = cart.getProducts().stream().map(cartProduct -> ProductDto.productToProductDto(cartProduct.getProduct(),cartProduct.getQuantity())).toList();
 
         }
         return new CartResponseDto(productDtos);

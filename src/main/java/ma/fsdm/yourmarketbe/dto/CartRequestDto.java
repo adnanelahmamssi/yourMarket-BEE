@@ -4,10 +4,12 @@ public class CartRequestDto {
 
     private Long idUser;
     private Long idProduct;
+    private String quantity;
 
-    public CartRequestDto(Long idUser, Long idProduct) {
+    public CartRequestDto(Long idUser, Long idProduct, String quantity) {
         this.idUser = idUser;
         this.idProduct = idProduct;
+        this.quantity = quantity;
     }
 
     public Long getIdUser() {
@@ -26,4 +28,11 @@ public class CartRequestDto {
         this.idProduct = idProduct;
     }
 
+    public String getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(String quantity) {
+        this.quantity = quantity;
+    }
 }

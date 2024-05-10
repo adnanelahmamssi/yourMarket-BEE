@@ -12,6 +12,7 @@ public class ProductDto {
     private String description;
     private String price;
     private String quantity;
+    private String cartQuantity;
     private int rating;
 
     private String category;
@@ -103,6 +104,13 @@ public class ProductDto {
         this.categoryId = categoryId;
     }
 
+    public String getCartQuantity() {
+        return cartQuantity;
+    }
+
+    public void setCartQuantity(String cartQuantity) {
+        this.cartQuantity = cartQuantity;
+    }
 
     private static String fromByteToBase64(byte[] bytes) {
         if (bytes == null) {
@@ -130,6 +138,12 @@ public class ProductDto {
         productDto.setCategory(product.getCategory().getName());
         productDto.setCategoryId(product.getCategory().getId());
         productDto.setImage(fromByteToBase64(product.getImage()));
+        return productDto;
+    }
+
+    public static ProductDto productToProductDto(Product product, String cartProductQuantity) {
+        ProductDto productDto = productToProductDto(product);
+        productDto.setCartQuantity(cartProductQuantity);
         return productDto;
     }
 

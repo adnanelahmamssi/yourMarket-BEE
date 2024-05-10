@@ -11,8 +11,6 @@ import ma.fsdm.yourmarketbe.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-
 @Service
 public class CartService {
 
@@ -55,5 +53,15 @@ public class CartService {
             cart.getProducts().clear();
             cartRepository.save(cart);
         }
+    }
+
+    public void updateProductInCart(CartRequestDto cartRequestDto) {
+        Cart cart = cartRepository.findCartByUtilisateur_Id(cartRequestDto.getIdUser());
+        Product product = productRepository.findById(cartRequestDto.getIdProduct()).get();
+        if(cartRequestDto.getQuantity()==null){
+            cartRequestDto.setQuantity("1");
+        }
+        cart.getProducts().add(new CartProduct(cart, product, cartRequestDto.getQuantity()));
+        cartRepository.save(cart);
     }
 }

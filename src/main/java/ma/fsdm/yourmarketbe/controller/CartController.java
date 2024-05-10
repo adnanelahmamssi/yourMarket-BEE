@@ -27,6 +27,10 @@ public class CartController {
     public void addToCart(@RequestBody CartRequestDto cartRequestDto){
         cartService.addToCart(cartRequestDto);
     }
+    @PostMapping("/update")
+    public void updateProductInCart(@RequestBody CartRequestDto cartRequestDto){
+        cartService.updateProductInCart(cartRequestDto);
+    }
     @DeleteMapping("/{idUser}/{idProduct}")
     public void removeFromCart(@PathVariable Long idUser, @PathVariable Long idProduct){
         cartService.removeFromCart(idUser,idProduct);

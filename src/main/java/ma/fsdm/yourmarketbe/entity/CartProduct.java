@@ -18,6 +18,9 @@ public class CartProduct {
     @MapsId("productId")
     private Product product;
 
+    @Column(name = "PRODUCT_CART_QUANTITY")
+    private String quantity;
+
     public CartProduct() {
     }
 
@@ -25,6 +28,12 @@ public class CartProduct {
         this.id= new CartProductId(cart.getId(),product.getId());
         this.cart = cart;
         this.product = product;
+    }
+    public CartProduct(Cart cart, Product product,String quantity) {
+        this.id= new CartProductId(cart.getId(),product.getId());
+        this.cart = cart;
+        this.product = product;
+        this.quantity = quantity;
     }
 
     public CartProductId getId() {
@@ -49,6 +58,14 @@ public class CartProduct {
 
     public void setProduct(Product product) {
         this.product = product;
+    }
+
+    public String getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(String quantity) {
+        this.quantity = quantity;
     }
 
     @Override
