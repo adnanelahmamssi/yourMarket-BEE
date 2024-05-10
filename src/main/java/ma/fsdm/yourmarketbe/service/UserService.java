@@ -40,6 +40,11 @@ public class UserService {
         return userDetails;
     }
 
+    public void register(LoginDto loginDto) {
+        loginDto.setPassword(passwordEncoder.encode(loginDto.getPassword()));
+        userRepository.save(LoginDto.toEntity(loginDto));
+    }
+
     public UtilisateurDto getUserInfos() {
         return (UtilisateurDto) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
     }

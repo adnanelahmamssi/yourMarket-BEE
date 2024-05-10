@@ -19,11 +19,15 @@ public class AuthenticationController {
     @Autowired
     UserService userService;
 
-    // -------------------login request---------------------------------------------
     @PostMapping(value = "/authenticate")
-    public ResponseEntity<UserDetails> authenticate(@RequestBody LoginDto dto)  {
+    public ResponseEntity<UserDetails> authenticate(@RequestBody LoginDto dto) {
         final UserDetails userDetails = userService.loginUser(dto);
         return new ResponseEntity<>(userDetails, HttpStatus.OK);
+    }
+
+    @PostMapping(value = "/register")
+    public void register(@RequestBody LoginDto dto) {
+        userService.register(dto);
     }
 
 }
